@@ -3,7 +3,9 @@
 
 int ledOn = 0;
 int swBefore = 1;
-unsigned long timeBefore = 0;
+
+unsigned long time = 0;
+unsigned long swTimeBefore = 0;
 
 void setup() {
   Serial.begin(9600);
@@ -11,23 +13,37 @@ void setup() {
   pinMode(LED_PIN, OUTPUT);
 }
 
-void loop() {
-  unsigned long time = millis();
+bool isButtonPressed() {
   int sw = digitalRead(SW_PIN);
 
-  if (sw != swBefore) {
+  bool result = false;
 
-    if (time - 50 >= timeBefore && sw == 1) {
-      
-      if (ledOn == 0) {
-        digitalWrite(LED_PIN, HIGH);
-        ledOn = 1;
-      } else {
-        digitalWrite(LED_PIN, LOW);
-        ledOn = 0;
-      }
-      timeBefore = time;
-    }
+  if (sw == 1 && sw != swBefore && time - 50 >= swTimeBefore) {
+    result = true;
+    swTimeBefore = time;
   }
   swBefore = sw;
+
+  return result;
+}
+
+void loop() {
+  time = millis();
+
+  bool buttonPressed = isButtonPressed();
+
+  if (buttonPressed) {
+    if (ledOn == 0) {
+      ledOn = 1;
+    } else {
+      ledOn = 0;
+    }
+  }
+
+  if (ledOn == 1) {
+    digitalWrite(LED_PIN, HIGH);
+  } else {
+    digitalWrite(LED_PIN, LOW);
+  }
+
 }

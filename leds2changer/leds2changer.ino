@@ -1,8 +1,8 @@
 #define LED1_PIN 5
 #define LED2_PIN 6
 
-int timeBefore = 0;
-int ledOn = 0;
+int ledsOnTimeBefore = 0;
+int ledsOnIndex = 0;
 
 void setup() {
   Serial.begin(9600);
@@ -13,18 +13,20 @@ void setup() {
 void loop() {
   unsigned long time = millis();
 
-  if (time - timeBefore >= 2000) {
+  if (time - ledsOnTimeBefore >= 2000) {
 
-    if (ledOn == 0) {
+    if (ledsOnIndex == 0) {
       digitalWrite(LED1_PIN, HIGH);
       digitalWrite(LED2_PIN, LOW);
-      ledOn = 1;
+      ledsOnIndex = 1;
     } else {
       digitalWrite(LED2_PIN, HIGH);
       digitalWrite(LED1_PIN, LOW);
-      ledOn = 0;
+      ledsOnIndex = 0;
     }
 
-    timeBefore = time;
+    ledsOnTimeBefore = time;
   }
 }
+
+
